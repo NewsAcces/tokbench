@@ -178,6 +178,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <div class="wrap">
     <h2>Un score comparable entre tous les PC</h2>
     <p>Le score TokBench vient d'un test de référence toujours identique : Llama 3.2 1B, prompt de 512 tokens, 128 tokens générés, 3 passages. La génération compte pour 70 %, la lecture du prompt pour 30 %. 100 correspond à un mini-PC de bureau Core i5 de 10e génération sans carte graphique.</p>
+    <p>Le score dit la vitesse. La taille d'IA qu'un PC peut héberger dépend aussi de sa mémoire : une carte graphique très rapide mais avec 16 Go peut dépasser 4000 points sans pouvoir loger une IA de 32B. L'explication du score et l'onglet « Capacité IA » en tiennent compte.</p>
     <div class="tiers" id="tiers"></div>
   </div>
 </section>
@@ -230,17 +231,17 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div>
       <h2>Télécharger TokBench</h2>
       <p class="soft">Lance l'installateur, clique sur Installer : TokBench arrive dans le menu Démarrer et se désinstalle depuis les paramètres de Windows. Les modèles d'IA (0,4 à 40 Go) ne sont téléchargés qu'au moment d'un test, après confirmation.</p>
-      <p><a class="btn" href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.3/TokBench-Setup-2.3.3.exe">Télécharger TokBench-Setup-2.3.3.exe</a></p>
-      <p class="soft">Sans installation : <a href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.3/TokBench-2.3.3-portable.zip" style="color:inherit">version portable (.zip, 51 Mo)</a>. Décompresse-la, puis lance <code>TokBench\TokBench.exe</code>.</p>
+      <p><a class="btn" href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-Setup-2.3.4.exe">Télécharger TokBench-Setup-2.3.4.exe</a></p>
+      <p class="soft">Sans installation : <a href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-2.3.4-portable.zip" style="color:inherit">version portable (.zip, 51 Mo)</a>. Décompresse-la, puis lance <code>TokBench\TokBench.exe</code>.</p>
       <p class="soft">Hébergé sur <a href="https://github.com/NewsAcces/tokbench/releases" style="color:inherit">GitHub</a>.</p>
-      <p class="soft">L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie que le fichier est bien l'original : dans PowerShell, <code>Get-FileHash TokBench-Setup-2.3.3.exe</code> doit donner l'empreinte ci-contre.</p>
+      <p class="soft">L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie que le fichier est bien l'original : dans PowerShell, <code>Get-FileHash TokBench-Setup-2.3.4.exe</code> doit donner l'empreinte ci-contre.</p>
     </div>
     <div class="card" style="background:#eef1f3;border-color:#aeb7bf">
       <dl>
-        <dt>Fichier</dt><dd>TokBench-Setup-2.3.3.exe</dd>
-        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">2B893819A4ABBDDC336DF7CAA81345CA77A72A899DACB18BABF54B0CB9CDE92D</dd>
-        <dt>Portable</dt><dd>TokBench-2.3.3-portable.zip</dd>
-        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">BA270938A2EDCD7039153F844F0679C4985ECA36FE07800F54666FCE1D3EE918</dd>
+        <dt>Fichier</dt><dd>TokBench-Setup-2.3.4.exe</dd>
+        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">FE48DF7D8D9227787643EEBFBB82840D1E5C1D62793A74714EAB7F7AF44EC61E</dd>
+        <dt>Portable</dt><dd>TokBench-2.3.4-portable.zip</dd>
+        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">6594E6860A1979DBDD4E467B36B9E101F6552E7990DABB29FDEB1EBDB4305C6F</dd>
         <dt>Taille</dt><dd>62 Mo</dd>
         <dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd>
         <dt>Droits</dt><dd>aucun droit administrateur</dd>

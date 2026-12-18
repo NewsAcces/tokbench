@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokBench</title>
+<meta name="claude:search" content="Page de présentation de TokBench, un logiciel Windows gratuit qui mesure combien de tokens par seconde un PC peut générer avec une IA locale. On y voit un compteur de vitesse, les modes de test, le score TokBench, des résultats mesurés sur un mini-PC et la fiche de téléchargement. Genre : page produit, benchmark, outil de mesure façon 3DMark pour l'IA locale.">
+<style>
+:root{color-scheme:dark;--bg:#16191c;--panel:#202428;--line:#2f353b;--ink:#eef1f3;--soft:#a9b2ba;--cyan:#4fc3f7;--green:#81c784;--red:#e8251a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--cyan)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--soft);margin-top:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;background:var(--cyan);color:#0b1620;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;color:var(--soft);font-size:14px}
+.facts b{display:block;color:var(--ink);font-size:22px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.window{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px #0008;overflow:hidden}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft);align-items:center}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a4148}
+.bar span{margin-left:8px}
+svg{display:block;width:100%;height:auto}
+.steel{background:#d5dbe0;color:#111}
+.steel .soft{color:#3c454d}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;background:#aeb7bf;border:2px solid #aeb7bf;margin-top:18px}
+.modes div{background:#d5dbe0;padding:16px}
+.modes small{display:block;color:#3c454d;margin-top:4px}
+.tiers{margin-top:18px;display:grid;gap:8px}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.tier .t{height:14px;border-radius:3px;background:var(--line)}
+.tier .t span{display:block;height:100%;border-radius:3px;background:var(--cyan)}
+.tier.me .t span{background:var(--green)}
+.tier b{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;text-align:right}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.row div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.row .t{height:18px;background:var(--line);border-radius:3px}
+.row .t span{display:block;height:100%;background:var(--cyan);border-radius:3px}
+.big{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-size:44px;color:var(--green);line-height:1}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px;margin-top:18px}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.card dt{color:var(--soft)}
+.card dd{margin:0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.explain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chips span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:14px}
+.chips span:nth-child(odd){border-color:var(--cyan)}
+.speed{position:relative;height:160px;margin-top:8px}
+.speed .axis{position:absolute;left:0;right:0;top:64px;height:16px;border-radius:8px;background:linear-gradient(90deg,#e8251a33,#ffb74d33 30%,#81c78433 60%)}
+.speed .read{position:absolute;top:56px;height:32px;border:1px dashed var(--soft);border-radius:6px}
+.speed .read b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--soft);font-weight:600}
+.speed .pin{position:absolute;top:60px;width:3px;height:24px;background:var(--cyan);transform:translateX(-50%)}
+.speed .pin small{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--ink);text-align:center;line-height:1.25}
+.speed .pin small i{font-style:normal;color:var(--soft)}
+.speed .ticks{position:absolute;left:0;right:0;top:86px;display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.captable{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.captable th{text-align:left;color:var(--soft);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.captable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.captable td small{display:block;color:var(--soft)}
+.v-ok{color:var(--green)}.v-mid{color:#ffd54f}.v-tight{color:#ffb74d}.v-no{color:#e57373}
+@media(max-width:820px){.explain{grid-template-columns:minmax(0,1fr)}.captable .use{display:none}}
+@media(max-width:820px){.hero,.res,.dl{grid-template-columns:minmax(0,1fr)}.tier{grid-template-columns:110px minmax(0,1fr) 52px}}
+@media(prefers-reduced-motion:no-preference){#needle{transition:transform 1.2s ease-out}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <b>TokBench</b>
+  <a href="#comprendre">Comprendre</a>
+  <a href="#modes">Modes</a>
+  <a href="#score">Score</a>
+  <a href="#resultats">Résultats</a>
+  <a href="#securite">Sécurité</a>
+  <a href="#telecharger">Télécharger</a>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Ton PC peut-il faire tourner une IA ?</h1>
+      <p class="lead">TokBench télécharge un vrai modèle de langage, le fait tourner sur ton processeur ou ta carte graphique et mesure combien de tokens par seconde ton PC génère. Tu sais en quelques minutes quel modèle il peut héberger, et à quelle vitesse.</p>
+      <div class="cta">
+        <a class="btn" href="#telecharger">Télécharger pour Windows</a>
+        <a class="btn ghost" href="#resultats">Voir un vrai résultat</a>
+      </div>
+      <div class="facts">
+        <span><b>Gratuit</b>Windows 10 et 11</span>
+        <span><b>7 modes</b>de 1 à 30 minutes</span>
+        <span><b>Sans admin</b>installation en 1 clic</span>
+      </div>
+    </div>
+    <div class="window" role="img" aria-label="Fenêtre de TokBench : score 104, génération 20,9 tokens par seconde">
+      <div class="bar"><i></i><i></i><i></i><span>TokBench 2.3</span></div>
+      <svg viewBox="0 0 520 330">
+        <defs>
+          <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#e8251a"/><stop offset=".45" stop-color="#ffb74d"/><stop offset="1" stop-color="#81c784"/></linearGradient>
+          <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3036"/><stop offset="1" stop-color="#1a1e22"/></linearGradient>
+        </defs>
+        <ellipse cx="260" cy="292" rx="190" ry="14" fill="#0006"/>
+        <circle cx="260" cy="200" r="150" fill="url(#face)" stroke="#3a4148" stroke-width="3"/>
+        <path d="M130 200 A130 130 0 0 1 390 200" fill="none" stroke="#2f353b" stroke-width="22" stroke-linecap="round"/>
+        <path d="M130 200 A130 130 0 0 1 390 200" fill="none" stroke="url(#arc)" stroke-width="22" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="190"/>
+        <g fill="#a9b2ba" font-size="13" font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle">
+          <text x="120" y="228">0</text><text x="160" y="110">10</text><text x="260" y="62">20</text><text x="362" y="110">30</text><text x="402" y="228">40</text>
+        </g>
+        <g id="needle" style="transform-origin:260px 200px;transform:rotate(-90deg)">
+          <path d="M256 200 L260 88 L264 200 Z" fill="#4fc3f7"/>
+        </g>
+        <circle cx="260" cy="200" r="13" fill="#4fc3f7"/><circle cx="260" cy="200" r="5" fill="#16191c"/>
+        <text x="260" y="252" text-anchor="middle" fill="#eef1f3" font-size="34" font-family="Segoe UI,system-ui,sans-serif" font-weight="700">20,9</text>
+        <text x="260" y="274" text-anchor="middle" fill="#a9b2ba" font-size="14" font-family="Segoe UI,system-ui,sans-serif">tokens/s · Llama 3.2 1B</text>
+        <rect x="22" y="22" width="122" height="62" rx="8" fill="#16191c" stroke="#2f353b"/>
+        <text x="38" y="56" fill="#81c784" font-size="28" font-family="Segoe UI,system-ui,sans-serif" font-weight="700">104</text>
+        <text x="38" y="74" fill="#a9b2ba" font-size="12" font-family="Segoe UI,system-ui,sans-serif">Score TokBench</text>
+        <rect x="376" y="22" width="122" height="62" rx="8" fill="#16191c" stroke="#2f353b"/>
+        <text x="392" y="50" fill="#eef1f3" font-size="15" font-family="Segoe UI,system-ui,sans-serif" font-weight="600">CPU 3,5 GHz</text>
+        <text x="392" y="72" fill="#a9b2ba" font-size="12" font-family="Segoe UI,system-ui,sans-serif">température en direct</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="comprendre" style="background:var(--panel)">
+  <div class="wrap explain">
+    <div>
+      <h2>C'est quoi un token ?</h2>
+      <p>Une IA n'écrit ni lettre par lettre ni mot par mot, mais par petits morceaux de mots appelés <b>tokens</b>.</p>
+      <div class="chips" aria-label="Exemple de découpage en tokens"><span>in</span><span>croy</span><span>able</span><span>ment</span></div>
+      <p>« Bonjour » fait 1 token, « incroyablement » 3 ou 4. En français, 100 mots font environ 140 tokens.</p>
+      <p>Les <b>tokens par seconde</b> disent donc à quelle vitesse l'IA écrit sa réponse. On lit environ 5 à 8 tokens par seconde : au-dessus de 10, la réponse s'affiche plus vite qu'on ne la lit.</p>
+      <p>Le « B » des modèles (1B, 8B, 70B…) est leur taille en milliards de paramètres. Plus il est grand, plus l'IA est intelligente, mais plus il faut de mémoire et plus elle est lente.</p>
+    </div>
+    <div>
+      <h3>La vitesse comparée à la lecture</h3>
+      <p class="note" style="margin-top:0">Mesures sur le mini-PC de test (Core i5, 8 Go de RAM).</p>
+      <div class="speed" role="img" aria-label="Échelle de 0 à 25 tokens par seconde : la lecture humaine va de 5 à 8, l'IA moyenne 8B écrit à 2,7, la petite IA 3B à 8,1 et la très petite IA 1B à 20,9.">
+        <div class="axis"></div>
+        <div class="read" style="left:20%;width:12%"><b>vitesse de lecture</b></div>
+        <div class="pin" style="left:10.8%;background:#ffb74d"><small>8B<br><i>2,7</i></small></div>
+        <div class="pin" style="left:32.4%"><small>3B<br><i>8,1</i></small></div>
+        <div class="pin" style="left:83.6%;background:var(--green)"><small>1B<br><i>20,9</i></small></div>
+        <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25 tok/s</span></div>
+      </div>
+      <p style="margin-top:18px">À la fin de chaque test, TokBench traduit ces chiffres en clair dans son onglet <b>Capacité IA</b> : quelle taille d'IA ton PC peut héberger, à quelle vitesse, pour quoi faire, et ce qui le ferait aller plus vite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band steel" id="modes">
+  <div class="wrap">
+    <h2>Un test pour chaque question</h2>
+    <p class="soft">TokBench choisit lui-même les modèles qui rentrent dans ta mémoire et le moteur le plus rapide (processeur, Vulkan ou CUDA). Tu choisis juste ce que tu veux savoir.</p>
+    <div class="modes" id="modeList"></div>
+  </div>
+</section>
+
+<section class="band" id="score">
+  <div class="wrap">
+    <h2>Un score comparable entre tous les PC</h2>
+    <p>Le score TokBench vient d'un test de référence toujours identique : Llama 3.2 1B, prompt de 512 tokens, 128 tokens générés, 3 passages. La génération compte pour 70 %, la lecture du prompt pour 30 %. 100 correspond à un mini-PC de bureau Core i5 de 10e génération sans carte graphique.</p>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+
+<section class="band" id="resultats" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Mesuré pour de vrai sur un mini-PC à 8 Go</h2>
+    <p>Core i5-10500T (6 cœurs), 8 Go de RAM en simple canal, carte graphique intégrée. Test complet de TokBench 2.0, décembre 2026.</p>
+    <div class="res">
+      <div class="rows" id="bars"></div>
+      <div>
+        <div class="big">4 utilisateurs</div>
+        <p style="margin-top:8px">en même temps à environ 18 tokens/s chacun avec Llama 3.2 1B (65,5 tokens/s au total), et 0,6 s avant la première réponse.</p>
+        <div class="big" style="color:var(--cyan)">−33 %</div>
+        <p style="margin-top:8px">de vitesse quand la conversation contient déjà 4 096 tokens : TokBench le mesure aussi.</p>
+        <p class="note">Conseils donnés par TokBench pour ce PC : une 2e barrette de RAM identique doublerait presque la vitesse ; 8 Go est juste pour le modèle 3B.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">Quelle IA ce PC peut héberger</h3>
+    <p>Le bilan affiché par TokBench à la fin du test : <b>jusqu'à une petite IA (3B) à 8,1 tokens/s</b>, environ 6 mots par seconde, soit à peu près la vitesse de lecture. Une très petite IA (1B) y tourne de façon fluide.</p>
+    <table class="captable">
+      <thead><tr><th>Taille d'IA</th><th>Vitesse</th><th>Verdict</th><th>Mémoire</th><th class="use">Pour quoi faire</th></tr></thead>
+      <tbody id="cap"></tbody>
+    </table>
+    <p class="note">« Mesuré » : obtenu pendant le test. « Estimé » : calculé d'après la mémoire du PC et recalé sur ses mesures. Pour aller plus loin, TokBench chiffre les améliorations : 2e barrette de RAM, la petite IA passerait à environ 14,6 tokens/s ; 16 Go de RAM, l'IA moyenne (8B) rentrerait en mémoire.</p>
+  </div>
+</section>
+
+<section class="band" id="fonctions">
+  <div class="wrap">
+    <h2>Fait pour des mesures fiables</h2>
+    <div class="feat" id="feats"></div>
+  </div>
+</section>
+
+<section class="band" id="securite">
+  <div class="wrap">
+    <h2>Sécurité</h2>
+    <div class="feat">
+      <div><h3>Sans droits administrateur</h3><p>TokBench s'installe pour ta session seulement. Seul l'outil de température, s'il est activé, demande l'autorisation de Windows.</p></div>
+      <div><h3>Téléchargements vérifiés</h3><p>Moteur llama.cpp et outil de température depuis leurs pages GitHub officielles, modèles depuis Hugging Face, en HTTPS. Chaque fichier est contrôlé par son empreinte SHA-256 avant usage.</p></div>
+      <div><h3>Rien d'ouvert sur le réseau</h3><p>Le serveur de test n'écoute que sur ton PC (127.0.0.1), le temps du test. Le serveur de capteurs est protégé par un mot de passe aléatoire, pour qu'aucun site web ne puisse le lire ou le commander.</p></div>
+      <div><h3>Tes résultats restent chez toi</h3><p>Aucune donnée n'est envoyée. Les tests sont enregistrés sur ton PC, et ne partent que si tu les exportes toi-même.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band steel" id="telecharger">
+  <div class="wrap dl">
+    <div>
+      <h2>Télécharger TokBench</h2>
+      <p class="soft">Lance l'installateur, clique sur Installer : TokBench arrive dans le menu Démarrer et se désinstalle depuis les paramètres de Windows. Les modèles d'IA (0,4 à 40 Go) ne sont téléchargés qu'au moment d'un test, après confirmation.</p>
+      <p><a class="btn" href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.1/TokBench-Setup-2.3.1.exe">Télécharger TokBench-Setup-2.3.1.exe</a></p>
+      <p class="soft">Hébergé sur <a href="https://github.com/NewsAcces/tokbench/releases" style="color:inherit">GitHub</a>.</p>
+      <p class="soft">L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie que le fichier est bien l'original : dans PowerShell, <code>Get-FileHash TokBench-Setup-2.3.1.exe</code> doit donner l'empreinte ci-contre.</p>
+    </div>
+    <div class="card" style="background:#eef1f3;border-color:#aeb7bf">
+      <dl>
+        <dt>Fichier</dt><dd>TokBench-Setup-2.3.1.exe</dd>
+        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">206361010A22871CA80636AC4A461186FAEAD79696D781C617A0F70E4AB339F2</dd>
+        <dt>Taille</dt><dd>62 Mo</dd>
+        <dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd>
+        <dt>Droits</dt><dd>aucun droit administrateur</dd>
+        <dt>Moteur</dt><dd>llama.cpp (téléchargé et vérifié au premier test)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">TokBench 2.3 · mesures faites avec llama.cpp et des modèles GGUF de Hugging Face, empreintes SHA-256 vérifiées.</div>
+</footer>
+
+<script>
+{
+  const modes = [
+    ["Rapide", "Le meilleur modèle pour ce PC, en environ 2 minutes."],
+    ["Score TokBench", "Le test de référence seul, pour comparer les PC. Environ 1 minute."],
+    ["Complet", "Plusieurs modèles, longue conversation et test serveur."],
+    ["Serveur", "1, 2 puis 4 utilisateurs en même temps, avec la latence du 1er token."],
+    ["Threads", "Trouve le nombre de threads le plus rapide et l'applique."],
+    ["Endurance", "De 2 à 30 minutes pour voir si la chaleur fait ralentir le PC."],
+    ["Personnalisé", "Modèles, tailles de prompt, répétitions et contexte au choix."]
+  ];
+  document.getElementById("modeList").innerHTML = modes.map(([n, d]) => `<div><h3>${n}</h3><small>${d}</small></div>`).join("");
+
+  const tiers = [["Station IA", 1500], ["Performant", 500], ["Correct", 150], ["Entrée de gamme", 50]];
+  const scale = v => Math.max(4, Math.min(100, Math.log10(v) / Math.log10(3000) * 100));
+  document.getElementById("tiers").innerHTML =
+    tiers.map(([n, v]) => `<div class="tier"><span>${n}</span><div class="t"><span style="width:${scale(v)}%"></span></div><b>${v}+</b></div>`).join("") +
+    `<div class="tier me"><span>Le mini-PC testé</span><div class="t"><span style="width:${scale(104)}%"></span></div><b>104</b></div>`;
+
+  const bars = [
+    ["Llama 3.2 1B · génération", 20.9],
+    ["Llama 3.2 1B · conversation de 4 096 tokens", 14.1],
+    ["Llama 3.2 1B · endurance 2 min (moyenne)", 19.2],
+    ["Llama 3.2 3B · génération", 8.1]
+  ];
+  const max = 25;
+  document.getElementById("bars").innerHTML = bars.map(([n, v]) =>
+    `<div class="row"><div><span>${n}</span><b>${v.toFixed(1).replace(".", ",")} tok/s</b></div><div class="t"><span style="width:${v / max * 100}%"></span></div></div>`).join("");
+
+  const feats = [
+    ["Contrôles avant le test", "Batterie, mode d'alimentation, processeur occupé, RAM libre, disque et température : tout ce qui fausserait la mesure est signalé avant de commencer."],
+    ["Statistiques honnêtes", "Chaque mesure est répétée, avec écart-type et variation. Une mesure instable est marquée comme telle."],
+    ["Température en un clic", "Un clic et TokBench installe, vérifie et lance LibreHardwareMonitor, puis trace la température, la fréquence et la charge pendant tout le test."],
+    ["Interférences repérées", "Si un autre programme prend du processeur pendant le test, TokBench le nomme et prévient que le résultat est sans doute un peu bas."],
+    ["Historique et comparaison", "Chaque test est gardé. Compare deux PC ou deux réglages mesure par mesure, dans le bon sens pour chaque unité."],
+    ["Capacité IA en clair", "À la fin du test : quelle taille d'IA ton PC peut héberger, à quelle vitesse comparée à la lecture, et ce qui la ferait aller plus vite."],
+    ["Rapport HTML", "Un rapport autonome avec graphiques, à envoyer ou archiver, plus l'export JSON et CSV."]
+  ];
+  const cap = [
+    ["Très petite IA (1B)", "Llama 3.2 1B", "20,9 tok/s", "mesuré", "Excellent", "ok", "1,3 Go", "résumer, reformuler, répondre simplement"],
+    ["Petite IA (3B)", "Llama 3.2 3B", "8,1 tok/s", "mesuré", "Utilisable", "mid", "2,6 Go", "assistant du quotidien, aide à écrire"],
+    ["IA moyenne (8B)", "Llama 3.1 8B", "2,7 tok/s", "estimé", "Très juste en mémoire", "tight", "5,8 Go", "bon assistant polyvalent"],
+    ["Grande IA (14B)", "Qwen2.5 14B", "—", "", "Ne rentre pas en mémoire", "no", "10,3 Go", "raisonnement et programmation"],
+    ["Très grande IA (32B)", "Qwen2.5 32B", "—", "", "Ne rentre pas en mémoire", "no", "22,2 Go", "proche des assistants en ligne"]
+  ];
+  document.getElementById("cap").innerHTML = cap.map(([n, m, s, how, v, cls, mem, use]) =>
+    `<tr><td><b>${n}</b><small>${m}</small></td><td>${s}${how ? `<small>${how}</small>` : ""}</td><td class="v-${cls}"><b>${v}</b></td><td>~${mem}</td><td class="use">${use}</td></tr>`).join("");
+
+  document.getElementById("feats").innerHTML = feats.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  requestAnimationFrame(() => { document.getElementById("needle").style.transform = "rotate(4deg)"; });  // 20,9 sur une échelle de 0 à 40
+}
+</script>
+</body>
+</html>

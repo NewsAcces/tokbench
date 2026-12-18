@@ -231,17 +231,17 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <div>
       <h2>Télécharger TokBench</h2>
       <p class="soft">Lance l'installateur, clique sur Installer : TokBench arrive dans le menu Démarrer et se désinstalle depuis les paramètres de Windows. Les modèles d'IA (0,4 à 40 Go) ne sont téléchargés qu'au moment d'un test, après confirmation.</p>
-      <p><a class="btn" href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-Setup-2.3.4.exe">Télécharger TokBench-Setup-2.3.4.exe</a></p>
-      <p class="soft">Sans installation : <a href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-2.3.4-portable.zip" style="color:inherit">version portable (.zip, 51 Mo)</a>. Décompresse-la, puis lance <code>TokBench\TokBench.exe</code>.</p>
+      <p><a class="btn" href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.5/TokBench-Setup-2.3.5.exe">Télécharger TokBench-Setup-2.3.5.exe</a></p>
+      <p class="soft">Sans installation : <a href="https://github.com/NewsAcces/tokbench/releases/download/v2.3.5/TokBench-2.3.5-portable.zip" style="color:inherit">version portable (.zip, 51 Mo)</a>. Décompresse-la, puis lance <code>TokBench\TokBench.exe</code>.</p>
       <p class="soft">Hébergé sur <a href="https://github.com/NewsAcces/tokbench/releases" style="color:inherit">GitHub</a>.</p>
-      <p class="soft">L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie que le fichier est bien l'original : dans PowerShell, <code>Get-FileHash TokBench-Setup-2.3.4.exe</code> doit donner l'empreinte ci-contre.</p>
+      <p class="soft">L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie que le fichier est bien l'original : dans PowerShell, <code>Get-FileHash TokBench-Setup-2.3.5.exe</code> doit donner l'empreinte ci-contre.</p>
     </div>
     <div class="card" style="background:#eef1f3;border-color:#aeb7bf">
       <dl>
-        <dt>Fichier</dt><dd>TokBench-Setup-2.3.4.exe</dd>
-        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">FE48DF7D8D9227787643EEBFBB82840D1E5C1D62793A74714EAB7F7AF44EC61E</dd>
-        <dt>Portable</dt><dd>TokBench-2.3.4-portable.zip</dd>
-        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">6594E6860A1979DBDD4E467B36B9E101F6552E7990DABB29FDEB1EBDB4305C6F</dd>
+        <dt>Fichier</dt><dd>TokBench-Setup-2.3.5.exe</dd>
+        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">EE2AFB6350D2F70B133015C8F8AEF4FCD027B8CEB4C6A878C31F1AF2A40A6934</dd>
+        <dt>Portable</dt><dd>TokBench-2.3.5-portable.zip</dd>
+        <dt>SHA-256</dt><dd style="font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere">302C86565EB62389321ED3AA2A73C6390F3E18E9F5122E674BC50EC6B2EDDB71</dd>
         <dt>Taille</dt><dd>62 Mo</dd>
         <dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd>
         <dt>Droits</dt><dd>aucun droit administrateur</dd>
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   const feats = [
     ["Contrôles avant le test", "Batterie, mode d'alimentation, processeur occupé, RAM libre, disque et température : tout ce qui fausserait la mesure est signalé avant de commencer."],
     ["Statistiques honnêtes", "Chaque mesure est répétée, avec écart-type et variation. Une mesure instable est marquée comme telle."],
-    ["Température en un clic", "Un clic et TokBench installe, vérifie et lance LibreHardwareMonitor, puis trace la température, la fréquence et la charge pendant tout le test."],
+    ["Température en un clic", "Un clic et TokBench installe, vérifie et lance LibreHardwareMonitor, puis trace la température du processeur et de la carte graphique, la fréquence et la charge pendant tout le test. Avec une carte NVIDIA, sa température s'affiche même sans rien installer."],
     ["Interférences repérées", "Si un autre programme prend du processeur pendant le test, TokBench le nomme et prévient que le résultat est sans doute un peu bas."],
     ["Historique et comparaison", "Chaque test est gardé. Compare deux PC ou deux réglages mesure par mesure, dans le bon sens pour chaque unité."],
     ["Capacité IA en clair", "À la fin du test : quelle taille d'IA ton PC peut héberger, à quelle vitesse comparée à la lecture, et ce qui la ferait aller plus vite."],

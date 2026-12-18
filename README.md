@@ -3,22 +3,22 @@
 Mesure combien de **tokens par seconde** ton PC Windows peut générer avec une IA locale, et dit quelle taille d'IA il peut héberger.
 
 - Site : https://newsacces.github.io/tokbench/
-- Télécharger : [TokBench-Setup-2.3.4.exe](https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-Setup-2.3.4.exe) (62 Mo, Windows 10 ou 11, 64 bits)
-- Sans installation : [TokBench-2.3.4-portable.zip](https://github.com/NewsAcces/tokbench/releases/download/v2.3.4/TokBench-2.3.4-portable.zip) (51 Mo) : décompresse, puis lance `TokBench\TokBench.exe`
+- Télécharger : [TokBench-Setup-2.3.5.exe](https://github.com/NewsAcces/tokbench/releases/download/v2.3.5/TokBench-Setup-2.3.5.exe) (62 Mo, Windows 10 ou 11, 64 bits)
+- Sans installation : [TokBench-2.3.5-portable.zip](https://github.com/NewsAcces/tokbench/releases/download/v2.3.5/TokBench-2.3.5-portable.zip) (51 Mo) : décompresse, puis lance `TokBench\TokBench.exe`
 
 ## Vérifier le fichier
 
 L'installateur n'est pas signé numériquement : Windows peut afficher « Windows a protégé votre PC ». Avant de cliquer sur « Exécuter quand même », vérifie dans PowerShell :
 
 ```powershell
-Get-FileHash TokBench-Setup-2.3.4.exe
+Get-FileHash TokBench-Setup-2.3.5.exe
 ```
 
 Les empreintes SHA-256 doivent être :
 
 ```
-TokBench-Setup-2.3.4.exe     FE48DF7D8D9227787643EEBFBB82840D1E5C1D62793A74714EAB7F7AF44EC61E
-TokBench-2.3.4-portable.zip  6594E6860A1979DBDD4E467B36B9E101F6552E7990DABB29FDEB1EBDB4305C6F
+TokBench-Setup-2.3.5.exe     EE2AFB6350D2F70B133015C8F8AEF4FCD027B8CEB4C6A878C31F1AF2A40A6934
+TokBench-2.3.5-portable.zip  302C86565EB62389321ED3AA2A73C6390F3E18E9F5122E674BC50EC6B2EDDB71
 ```
 
 ## « Image incorrecte » ?
